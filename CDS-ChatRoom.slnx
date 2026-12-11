@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="CDS-ChatRoom-Server/CDS-ChatRoom-Server.csproj" />
+  <Project Path="CDS-ChatRoom/CDS-ChatRoom.csproj" />
+  <Project Path="CDS-ChatRoom.Protocol/CDS-ChatRoom.Protocol.csproj" />
+</Solution>

@@ -1,0 +1,64 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CDS_ChatRoom.Views.RegisterFormView"
+             HorizontalContentAlignment="Stretch">
+    <StackPanel Spacing="16"
+                HorizontalAlignment="Stretch">
+        <StackPanel Spacing="4">
+            <TextBlock Text="注册"
+                       FontSize="24"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="创建一个新的聊天账号"
+                       FontSize="12"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+            <TextBlock Text="用户名"
+                       FontSize="13" />
+            <TextBox x:Name="UsernameBox"
+                     Height="40"
+                     VerticalContentAlignment="Center"
+                     PlaceholderText="请输入用户名" />
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+            <TextBlock Text="密码"
+                       FontSize="13" />
+            <TextBox x:Name="PasswordBox"
+                     Height="40"
+                     VerticalContentAlignment="Center"
+                     PasswordChar="●"
+                     PlaceholderText="请输入密码" />
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+            <TextBlock Text="确认密码"
+                       FontSize="13" />
+            <TextBox x:Name="ConfirmPasswordBox"
+                     Height="40"
+                     VerticalContentAlignment="Center"
+                     PasswordChar="●"
+                     PlaceholderText="请再次输入密码" />
+        </StackPanel>
+
+        <HyperlinkButton x:Name="BackToLoginLink"
+                         Content="返回登录"
+                         FontSize="12"
+                         HorizontalAlignment="Right"
+                         Click="OnBackToLoginClick" />
+
+        <TextBlock x:Name="ErrorText"
+                   IsVisible="False"
+                   FontSize="12"
+                   TextWrapping="Wrap"
+                   Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+
+        <Button x:Name="RegisterButton"
+                Content="注册"
+                Classes="accent"
+                Height="40"
+                HorizontalAlignment="Stretch"
+                Click="OnRegisterClick" />
+    </StackPanel>
+</UserControl>

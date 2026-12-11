@@ -1,0 +1,80 @@
+<wnd:FAAppWindow xmlns="https://github.com/avaloniaui"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:ui="using:FluentAvalonia.UI.Controls"
+                 xmlns:wnd="using:FluentAvalonia.UI.Windowing"
+                 xmlns:anim="using:Avalonia.Animation"
+                 mc:Ignorable="d" d:DesignWidth="1120" d:DesignHeight="720"
+                 x:Class="CDS_ChatRoom.MainWindow"
+                 Title="CDS ChatRoom"
+                 Width="1120" Height="720"
+                 MinWidth="880" MinHeight="600"
+                 WindowStartupLocation="CenterScreen">
+
+    <wnd:FAAppWindow.Resources>
+        <ui:FASymbolIconSource x:Key="ChatIcon" Symbol="Message" />
+        <ui:FASymbolIconSource x:Key="AccountIcon" Symbol="Contact" />
+    </wnd:FAAppWindow.Resources>
+
+    <Grid RowDefinitions="32,*">
+        <!-- 自绘标题栏：与导航区分离，右侧为系统最小化/最大化/关闭按钮预留空间 -->
+        <Border Grid.Row="0"
+                Padding="16,0,150,0"
+                Background="Transparent"
+                TextElement.Foreground="{DynamicResource TitleBarForeground}"
+                WindowDecorationProperties.ElementRole="TitleBar">
+            <StackPanel Orientation="Horizontal"
+                        Spacing="9"
+                        VerticalAlignment="Center">
+                <Border Width="18" Height="18"
+                        CornerRadius="5"
+                        Background="{DynamicResource AccentFillColorDefaultBrush}">
+                    <ui:FASymbolIcon Symbol="Message"
+                                     FontSize="10"
+                                     Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center" />
+                </Border>
+
+                <TextBlock Text="CDS ChatRoom"
+                           FontSize="12"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <ui:FANavigationView Grid.Row="1"
+                             x:Name="NavView"
+                             WindowDecorationProperties.ElementRole="User"
+                             PaneDisplayMode="Left"
+                             OpenPaneLength="240"
+                             CompactPaneLength="48"
+                             IsPaneOpen="True"
+                             IsPaneToggleButtonVisible="True"
+                             IsSettingsVisible="True"
+                             IsBackButtonVisible="False"
+                             AlwaysShowHeader="False"
+                             ItemInvoked="OnNavigationItemInvoked">
+            <ui:FANavigationView.MenuItems>
+                <ui:FANavigationViewItem x:Name="ChatItem"
+                                         Content="聊天"
+                                         Tag="chat"
+                                         IconSource="{StaticResource ChatIcon}" />
+                <ui:FANavigationViewItem x:Name="AccountItem"
+                                         Content="账号"
+                                         Tag="account"
+                                         IconSource="{StaticResource AccountIcon}" />
+            </ui:FANavigationView.MenuItems>
+
+            <TransitioningContentControl x:Name="PageHost"
+                                         HorizontalContentAlignment="Stretch"
+                                         VerticalContentAlignment="Stretch">
+                <TransitioningContentControl.PageTransition>
+                    <!-- 新旧页面同时淡出/淡入 -->
+                    <anim:CrossFade Duration="0:0:0.22" />
+                </TransitioningContentControl.PageTransition>
+            </TransitioningContentControl>
+        </ui:FANavigationView>
+    </Grid>
+</wnd:FAAppWindow>

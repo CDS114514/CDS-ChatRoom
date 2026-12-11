@@ -1,0 +1,54 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CDS_ChatRoom.Views.LoginFormView"
+             HorizontalContentAlignment="Stretch">
+    <StackPanel Spacing="18"
+                HorizontalAlignment="Stretch">
+        <StackPanel Spacing="4">
+            <TextBlock Text="登录"
+                       FontSize="24"
+                       FontWeight="SemiBold" />
+            <TextBlock Text="欢迎回来，请登录你的账号"
+                       FontSize="12"
+                       Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+            <TextBlock Text="用户名"
+                       FontSize="13" />
+            <TextBox x:Name="UsernameBox"
+                     Height="40"
+                     VerticalContentAlignment="Center"
+                     PlaceholderText="请输入用户名" />
+        </StackPanel>
+
+        <StackPanel Spacing="6">
+            <TextBlock Text="密码"
+                       FontSize="13" />
+            <TextBox x:Name="PasswordBox"
+                     Height="40"
+                     VerticalContentAlignment="Center"
+                     PasswordChar="●"
+                     PlaceholderText="请输入密码" />
+        </StackPanel>
+
+        <HyperlinkButton x:Name="RegisterLink"
+                         Content="注册"
+                         FontSize="12"
+                         HorizontalAlignment="Right"
+                         Click="OnRegisterClick" />
+
+        <TextBlock x:Name="ErrorText"
+                   IsVisible="False"
+                   FontSize="12"
+                   TextWrapping="Wrap"
+                   Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+
+        <Button x:Name="LoginButton"
+                Content="登录"
+                Classes="accent"
+                Height="40"
+                HorizontalAlignment="Stretch"
+                Click="OnLoginClick" />
+    </StackPanel>
+</UserControl>

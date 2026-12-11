@@ -1,0 +1,297 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             xmlns:models="using:CDS_ChatRoom.Models"
+             xmlns:views="using:CDS_ChatRoom.Views"
+             x:Class="CDS_ChatRoom.Views.ChatPage">
+
+    <UserControl.Styles>
+        <!-- 对方消息从左侧淡入 -->
+        <Style Selector="Grid.messageContent.incoming">
+            <Style.Animations>
+                <Animation Duration="0:0:0.22" FillMode="Forward">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.X" Value="-10" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.X" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <!-- 自己的消息从右侧淡入 -->
+        <Style Selector="Grid.messageContent.outgoing">
+            <Style.Animations>
+                <Animation Duration="0:0:0.22" FillMode="Forward">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="TranslateTransform.X" Value="10" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="1" />
+                        <Setter Property="TranslateTransform.X" Value="0" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+        <!-- 悬浮回到底部按钮 -->
+        <Style Selector="Button.scrollToBottom /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#3C3C3C" />
+            <Setter Property="BorderBrush" Value="#4DFFFFFF" />
+        </Style>
+
+        <Style Selector="Button.scrollToBottom:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#4A4A4A" />
+            <Setter Property="BorderBrush" Value="#66FFFFFF" />
+        </Style>
+
+        <Style Selector="Button.scrollToBottom:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="#2E2E2E" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid Background="Transparent">
+        <Grid x:Name="ChatContent"
+              RowDefinitions="Auto,Auto,*,Auto,Auto">
+        <!-- 标题区 -->
+        <TextBlock Grid.Row="0"
+                   Margin="56,44,56,0"
+                   Text="聊天"
+                   FontSize="28"
+                   FontWeight="SemiBold"
+                   VerticalAlignment="Center" />
+
+        <!-- 标题区下方的分隔线 -->
+        <Border Grid.Row="1"
+                Height="1"
+                Margin="56,16,56,0"
+                Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+
+        <!-- 聊天消息区 -->
+        <Grid Grid.Row="2"
+              ColumnDefinitions="*,200">
+            <Grid Grid.Column="0">
+                <ScrollViewer x:Name="MessageScrollViewer"
+                              Margin="40,0,16,0"
+                              HorizontalScrollBarVisibility="Disabled"
+                              VerticalScrollBarVisibility="Auto"
+                              HorizontalContentAlignment="Stretch"
+                              ScrollChanged="OnMessageScrollChanged">
+                <ItemsControl x:Name="MessageItems"
+                              Margin="0,16,0,8">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="models:ChatMessage">
+                            <Grid Margin="0,0,0,16">
+                                <!-- 收到的消息：头像在左 -->
+                                <Grid IsVisible="{Binding !IsMine}"
+                                      Classes="messageContent incoming"
+                                      Margin="16,0,0,0"
+                                      MaxWidth="620"
+                                      HorizontalAlignment="Left"
+                                      ColumnDefinitions="Auto,*">
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform />
+                                    </Grid.RenderTransform>
+
+                                    <Border Width="36"
+                                            Height="36"
+                                            Margin="0,0,10,0"
+                                            CornerRadius="18"
+                                            VerticalAlignment="Top"
+                                            Background="{Binding AvatarBrush}">
+                                        <TextBlock Text="{Binding AvatarText}"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="White"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1"
+                                                Spacing="4"
+                                                HorizontalAlignment="Left">
+                                        <TextBlock Text="{Binding SenderName}"
+                                                   Margin="2,0,0,0"
+                                                   FontSize="12"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                        <Border MaxWidth="520"
+                                                Padding="12,8"
+                                                CornerRadius="12,12,12,4"
+                                                HorizontalAlignment="Left"
+                                                BorderThickness="1"
+                                                BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                                                Background="{DynamicResource CardBackgroundFillColorDefaultBrush}">
+                                            <TextBlock Text="{Binding Message}"
+                                                       FontSize="14"
+                                                       TextWrapping="Wrap" />
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- 自己发送的消息：头像在右 -->
+                                <Grid IsVisible="{Binding IsMine}"
+                                      Classes="messageContent outgoing"
+                                      Margin="0,0,16,0"
+                                      MaxWidth="620"
+                                      HorizontalAlignment="Right"
+                                      ColumnDefinitions="*,Auto">
+                                    <Grid.RenderTransform>
+                                        <TranslateTransform />
+                                    </Grid.RenderTransform>
+
+                                    <StackPanel Grid.Column="0"
+                                                Spacing="4"
+                                                HorizontalAlignment="Right">
+                                        <TextBlock Text="{Binding SenderName}"
+                                                   Margin="0,0,2,0"
+                                                   FontSize="12"
+                                                   HorizontalAlignment="Right"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                        <Border MaxWidth="520"
+                                                Padding="12,8"
+                                                CornerRadius="12,12,4,12"
+                                                HorizontalAlignment="Right"
+                                                Background="{DynamicResource AccentFillColorDefaultBrush}">
+                                            <TextBlock Text="{Binding Message}"
+                                                       FontSize="14"
+                                                       TextWrapping="Wrap"
+                                                       Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+                                        </Border>
+                                    </StackPanel>
+
+                                    <Border Grid.Column="1"
+                                            Width="36"
+                                            Height="36"
+                                            Margin="10,0,0,0"
+                                            CornerRadius="18"
+                                            VerticalAlignment="Top"
+                                            Background="{Binding AvatarBrush}">
+                                        <TextBlock Text="{Binding AvatarText}"
+                                                   FontSize="14"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="White"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+                                </Grid>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+
+            <!-- 有未读消息且未在底部时显示 -->
+            <Button x:Name="ScrollToBottomButton"
+                    Width="40"
+                    Height="40"
+                    CornerRadius="20"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,24,16"
+                    IsVisible="False"
+                    Opacity="0"
+                    Click="OnScrollToBottomClick"
+                    ToolTip.Tip="回到最新消息"
+                    Classes="scrollToBottom"
+                    BorderThickness="1">
+                <ui:FASymbolIcon Symbol="ChevronDown"
+                                 FontSize="16"
+                                 Foreground="White" />
+            </Button>
+            </Grid>
+
+            <Border Grid.Column="1"
+                    Margin="0,16,56,8"
+                    Padding="12"
+                    CornerRadius="12"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1">
+                <DockPanel>
+                    <TextBlock x:Name="OnlineUserHeader"
+                               DockPanel.Dock="Top"
+                               Text="在线用户 (0)"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               Margin="4,0,0,8" />
+
+                    <ListBox x:Name="UserList"
+                             Background="Transparent"
+                             BorderThickness="0">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:OnlineUserItem">
+                                <Grid ColumnDefinitions="Auto,*"
+                                      Margin="0,4">
+                                    <Border Width="30"
+                                            Height="30"
+                                            CornerRadius="15"
+                                            VerticalAlignment="Center"
+                                            Background="{Binding AvatarBrush}">
+                                        <TextBlock Text="{Binding AvatarText}"
+                                                   FontSize="12"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="White"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1"
+                                                Margin="8,0,0,0"
+                                                VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Nickname}"
+                                                   FontSize="13"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding UidText}"
+                                                   FontSize="11"
+                                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- 输入区上方的分隔线 -->
+        <Border Grid.Row="3"
+                Height="1"
+                Margin="56,0,56,0"
+                Background="{DynamicResource DividerStrokeColorDefaultBrush}" />
+
+        <!-- 固定高度的输入区 -->
+        <Grid Grid.Row="4"
+              Height="112"
+              Margin="56,12,56,16"
+              ColumnDefinitions="*,12,Auto">
+            <TextBox x:Name="MessageInputBox"
+                     Grid.Column="0"
+                     AcceptsReturn="True"
+                     TextWrapping="Wrap"
+                     VerticalContentAlignment="Top"
+                     Padding="12,10"
+                     PlaceholderText="输入消息…" />
+
+            <Button x:Name="SendButton"
+                    Grid.Column="2"
+                    Width="40"
+                    Height="40"
+                    CornerRadius="20"
+                    Classes="accent"
+                    VerticalAlignment="Bottom"
+                    Click="OnSendClick"
+                    ToolTip.Tip="发送">
+                <ui:FASymbolIcon Symbol="SendFilled"
+                                 FontSize="18"
+                                 Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
+            </Button>
+        </Grid>
+        </Grid>
+
+        <!-- 未登录时只覆盖聊天页内容 -->
+        <views:LoginPage x:Name="LoginOverlay" />
+    </Grid>
+</UserControl>

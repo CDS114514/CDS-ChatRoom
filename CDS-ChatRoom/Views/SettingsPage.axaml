@@ -1,0 +1,130 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             x:Class="CDS_ChatRoom.Views.SettingsPage">
+
+    <UserControl.Styles>
+        <Style Selector="Border.settingsCard">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16,14" />
+        </Style>
+
+        <Style Selector="TextBlock.settingTitle">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style Selector="TextBlock.settingDescription">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*">
+        <TextBlock Classes="pageTitle" Text="设置" />
+
+        <ScrollViewer Grid.Row="1"
+                      Margin="56,8,56,32"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalContentAlignment="Stretch">
+            <StackPanel HorizontalAlignment="Stretch"
+                        Spacing="8">
+                <!-- 服务器地址 -->
+                <Border Classes="settingsCard">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <ui:FASymbolIcon Symbol="Globe"
+                                         Margin="0,0,16,0"
+                                         FontSize="20"
+                                         VerticalAlignment="Center" />
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="2"
+                                    VerticalAlignment="Center">
+                            <TextBlock Classes="settingTitle"
+                                       Text="服务器地址" />
+                            <TextBlock Classes="settingDescription"
+                                       Text="例如 https://chat.example.com" />
+                        </StackPanel>
+
+                        <TextBox x:Name="ServerAddressBox"
+                                 Grid.Column="2"
+                                 Width="260"
+                                 HorizontalAlignment="Right"
+                                 VerticalAlignment="Center"
+                                 PlaceholderText="https://chat.example.com" />
+                    </Grid>
+                </Border>
+
+                <!-- HTTP API 端口 -->
+                <Border Classes="settingsCard">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <ui:FASymbolIcon Symbol="Cloud"
+                                         Margin="0,0,16,0"
+                                         FontSize="20"
+                                         VerticalAlignment="Center" />
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="2"
+                                    VerticalAlignment="Center">
+                            <TextBlock Classes="settingTitle"
+                                       Text="HTTP API 端口" />
+                            <TextBlock Classes="settingDescription"
+                                       Text="用于 HTTP API 请求。" />
+                        </StackPanel>
+
+                        <ui:FANumberBox x:Name="HttpApiPortBox"
+                                        Grid.Column="2"
+                                        Width="160"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        Minimum="1"
+                                        Maximum="65535"
+                                        SpinButtonPlacementMode="Compact"
+                                        Value="8080" />
+                    </Grid>
+                </Border>
+
+                <!-- 聊天 TCP 端口 -->
+                <Border Classes="settingsCard">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <ui:FASymbolIcon Symbol="Message"
+                                         Margin="0,0,16,0"
+                                         FontSize="20"
+                                         VerticalAlignment="Center" />
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="2"
+                                    VerticalAlignment="Center">
+                            <TextBlock Classes="settingTitle"
+                                       Text="聊天 TCP 端口" />
+                            <TextBlock Classes="settingDescription"
+                                       Text="用于聊天消息连接。" />
+                        </StackPanel>
+
+                        <ui:FANumberBox x:Name="ChatTcpPortBox"
+                                        Grid.Column="2"
+                                        Width="160"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        Minimum="1"
+                                        Maximum="65535"
+                                        SpinButtonPlacementMode="Compact"
+                                        Value="9000" />
+                    </Grid>
+                </Border>
+
+                <TextBlock x:Name="SaveErrorText"
+                           Margin="4,4,0,0"
+                           FontSize="12"
+                           IsVisible="False"
+                           Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

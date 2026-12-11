@@ -1,0 +1,165 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             x:Class="CDS_ChatRoom.Views.AccountPage">
+
+    <UserControl.Styles>
+        <Style Selector="Border.accountCard">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16,14" />
+        </Style>
+
+        <Style Selector="Button.accountCard">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16,14" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
+            <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style Selector="Button.accountCard:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+        </Style>
+
+        <Style Selector="TextBlock.accountTitle">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style Selector="TextBlock.accountDescription">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid RowDefinitions="Auto,*">
+        <TextBlock Classes="pageTitle" Text="账号" />
+
+        <ScrollViewer Grid.Row="1"
+                      Margin="56,8,56,32"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalContentAlignment="Stretch">
+            <StackPanel HorizontalAlignment="Stretch"
+                        Spacing="8">
+                <!-- 昵称 -->
+                <Border Classes="accountCard">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <ui:FASymbolIcon Symbol="Contact"
+                                         Margin="0,0,16,0"
+                                         FontSize="20"
+                                         VerticalAlignment="Center" />
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="2"
+                                    VerticalAlignment="Center">
+                            <TextBlock Classes="accountTitle" Text="昵称" />
+                            <TextBlock Classes="accountDescription" Text="聊天中显示的名字" />
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2"
+                                    Orientation="Horizontal"
+                                    Spacing="12"
+                                    VerticalAlignment="Center">
+                            <TextBlock x:Name="NicknameText"
+                                       Text="未登录"
+                                       FontSize="14"
+                                       VerticalAlignment="Center" />
+                            <Button x:Name="RenameButton"
+                                    Content="修改"
+                                    FontSize="12"
+                                    Padding="12,4"
+                                    Click="OnRenameClick" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- UID：只显示，不可修改 -->
+                <Border Classes="accountCard">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <ui:FASymbolIcon Symbol="Tag"
+                                         Margin="0,0,16,0"
+                                         FontSize="20"
+                                         VerticalAlignment="Center" />
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="2"
+                                    VerticalAlignment="Center">
+                            <TextBlock Classes="accountTitle" Text="UID" />
+                            <TextBlock Classes="accountDescription" Text="账号的唯一标识" />
+                        </StackPanel>
+
+                        <TextBlock x:Name="UidText"
+                                   Grid.Column="2"
+                                   Text="—"
+                                   FontSize="13"
+                                   VerticalAlignment="Center"
+                                   Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+                </Border>
+
+                <!-- 修改密码：整张卡片可点击 -->
+                <Button x:Name="ChangePasswordButton"
+                        Classes="accountCard"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        Click="OnChangePasswordClick">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <ui:FASymbolIcon Symbol="Permissions"
+                                         Margin="0,0,16,0"
+                                         FontSize="20"
+                                         VerticalAlignment="Center" />
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="2"
+                                    VerticalAlignment="Center">
+                            <TextBlock Classes="accountTitle" Text="修改密码" />
+                            <TextBlock Classes="accountDescription" Text="更新当前账号的登录密码" />
+                        </StackPanel>
+
+                        <ui:FASymbolIcon Grid.Column="2"
+                                         Symbol="ChevronRight"
+                                         FontSize="14"
+                                         VerticalAlignment="Center"
+                                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+                </Button>
+
+                <!-- 退出登录：整张卡片可点击 -->
+                <Button x:Name="LogoutButton"
+                        Classes="accountCard"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"
+                        Click="OnLogoutClick">
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+                        <ui:FASymbolIcon Symbol="LeaveChat"
+                                         Margin="0,0,16,0"
+                                         FontSize="20"
+                                         VerticalAlignment="Center" />
+
+                        <StackPanel Grid.Column="1"
+                                    Spacing="2"
+                                    VerticalAlignment="Center">
+                            <TextBlock Classes="accountTitle" Text="退出登录" />
+                            <TextBlock Classes="accountDescription" Text="退出当前账号并断开连接" />
+                        </StackPanel>
+
+                        <ui:FASymbolIcon Grid.Column="2"
+                                         Symbol="ChevronRight"
+                                         FontSize="14"
+                                         VerticalAlignment="Center"
+                                         Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </Grid>
+                </Button>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

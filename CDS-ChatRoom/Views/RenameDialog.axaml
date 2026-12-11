@@ -1,0 +1,46 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="CDS_ChatRoom.Views.RenameDialog"
+        Title="修改昵称"
+        Width="400"
+        Height="220"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="24"
+          RowDefinitions="Auto,Auto,Auto,*">
+        <TextBlock Text="输入新的昵称"
+                   FontSize="14"
+                   FontWeight="SemiBold" />
+
+        <TextBox x:Name="NicknameBox"
+                 Grid.Row="1"
+                 Margin="0,12,0,0"
+                 Height="40"
+                 MaxLength="32"
+                 VerticalContentAlignment="Center"
+                 PlaceholderText="请输入昵称" />
+
+        <TextBlock x:Name="ErrorText"
+                   Grid.Row="2"
+                   Margin="0,8,0,0"
+                   IsVisible="False"
+                   FontSize="12"
+                   TextWrapping="Wrap"
+                   Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+
+        <StackPanel Grid.Row="3"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Spacing="8">
+            <Button Content="取消"
+                    Width="80"
+                    Click="OnCancelClick" />
+            <Button Content="确定"
+                    Width="80"
+                    Classes="accent"
+                    Click="OnOkClick" />
+        </StackPanel>
+    </Grid>
+</Window>

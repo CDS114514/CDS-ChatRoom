@@ -1,0 +1,67 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:FluentAvalonia.UI.Controls"
+             x:Class="CDS_ChatRoom.Views.LoginPage">
+
+    <Grid Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+          ClipToBounds="True">
+        <!-- 背景装饰 -->
+        <Border Width="560"
+                Height="560"
+                Margin="-180,-200,0,0"
+                CornerRadius="280"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                IsHitTestVisible="False"
+                Opacity="0.08"
+                Background="{DynamicResource AccentFillColorDefaultBrush}" />
+
+        <Border Width="420"
+                Height="420"
+                Margin="0,0,-140,-160"
+                CornerRadius="210"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Bottom"
+                IsHitTestVisible="False"
+                Opacity="0.05"
+                Background="{DynamicResource AccentFillColorDefaultBrush}" />
+
+        <StackPanel HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="20"
+                    Width="380">
+            <!-- 品牌 -->
+            <StackPanel Orientation="Horizontal"
+                        Spacing="10"
+                        HorizontalAlignment="Center">
+                <Border Width="32"
+                        Height="32"
+                        CornerRadius="9"
+                        Background="{DynamicResource AccentFillColorDefaultBrush}">
+                    <ui:FASymbolIcon Symbol="Message"
+                                     FontSize="16"
+                                     Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}"
+                                     HorizontalAlignment="Center"
+                                     VerticalAlignment="Center" />
+                </Border>
+                <TextBlock Text="CDS ChatRoom"
+                           FontSize="18"
+                           FontWeight="SemiBold"
+                           VerticalAlignment="Center" />
+            </StackPanel>
+
+            <!-- 登录 / 注册卡片 -->
+            <Border Width="380"
+                    Padding="32,28"
+                    CornerRadius="12"
+                    BorderThickness="1"
+                    Background="{DynamicResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{DynamicResource CardStrokeColorDefaultBrush}"
+                    BoxShadow="0 12 32 0 #33000000">
+                <ContentControl x:Name="FormHost"
+                                HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Stretch" />
+            </Border>
+        </StackPanel>
+    </Grid>
+</UserControl>
